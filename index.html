@@ -1,0 +1,1099 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="L!N STUDIO - Tecnología, desarrollo e innovación digital.">
+<title>L!N STUDIO | Official</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#08090d;
+ --surface:#10131b;
+ --surface2:#151923;
+ --red:#ed2638;
+ --red2:#ff5362;
+ --white:#f7f7fa;
+ --muted:#9299a9;
+ --border:rgba(255,255,255,.09);
+ --width:1200px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(92%,var(--width));margin:auto}
+.red{color:var(--red)}
+.muted{color:var(--muted)}
+
+/* BACKGROUND */
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background:
+ radial-gradient(ellipse at 80% 10%,rgba(237,38,56,.10),transparent 38%),
+ radial-gradient(ellipse at 10% 70%,rgba(75,30,70,.08),transparent 40%);
+}
+.noise{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:20;
+ opacity:.025;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+
+header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(8,9,13,.88);
+ backdrop-filter:blur(22px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ height:78px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+.brand-symbol{
+ width:42px;
+ height:42px;
+ border:1px solid rgba(237,38,56,.55);
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ color:var(--red);
+ font-weight:900;
+ font-size:22px;
+ font-style:italic;
+ box-shadow:0 0 22px #ed263822;
+}
+.brand-name{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:-1px;
+ font-style:italic;
+}
+.brand-name span{color:var(--red)}
+.brand-sub{
+ display:block;
+ color:#858b99;
+ font-size:8px;
+ letter-spacing:3px;
+ margin-top:3px;
+ font-weight:600;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:32px;
+}
+.nav-links a{
+ font-size:12px;
+ color:#c1c5cf;
+ font-weight:600;
+ transition:.25s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--red)}
+.nav-contact{
+ padding:12px 18px;
+ border:1px solid #ed263866;
+ border-radius:7px;
+ color:white!important;
+}
+.nav-contact:hover{background:var(--red)}
+.menu-btn{
+ display:none;
+ color:white;
+ background:#171923;
+ border:1px solid var(--border);
+ padding:9px 13px;
+ border-radius:8px;
+ font-size:20px;
+}
+
+/* HERO */
+
+.hero{
+ min-height:610px;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;
+ gap:35px;
+ position:relative;
+ padding:70px 0 65px;
+}
+.hero-content{position:relative;z-index:2}
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ color:#ff8993;
+ background:#ed263811;
+ border:1px solid #ed263833;
+ padding:9px 13px;
+ border-radius:5px;
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:800;
+ text-transform:uppercase;
+}
+.dot{
+ width:7px;height:7px;
+ background:var(--red);
+ border-radius:50%;
+ box-shadow:0 0 12px var(--red);
+}
+.hero h1{
+ font-size:clamp(55px,8vw,105px);
+ line-height:.94;
+ letter-spacing:-7px;
+ font-weight:900;
+ margin:30px 0 23px;
+}
+.hero h1 span{color:var(--red)}
+.hero h2{
+ font-size:clamp(18px,2.4vw,25px);
+ line-height:1.5;
+ font-weight:600;
+ max-width:550px;
+}
+.hero p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+ max-width:510px;
+ margin-top:17px;
+}
+.hero-actions{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:32px;
+}
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ padding:15px 23px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:800;
+ transition:.25s;
+}
+.btn-primary{
+ background:var(--red);
+ box-shadow:0 8px 28px #ed263833;
+}
+.btn-primary:hover{
+ background:#ff3549;
+ transform:translateY(-3px);
+ box-shadow:0 10px 35px #ed263866;
+}
+.btn-secondary{
+ border:1px solid var(--border);
+ background:#ffffff06;
+}
+.btn-secondary:hover{border-color:var(--red)}
+.hero-meta{
+ display:flex;
+ gap:25px;
+ margin-top:45px;
+}
+.meta-item strong{
+ display:block;
+ font-size:18px;
+}
+.meta-item span{
+ color:var(--muted);
+ font-size:10px;
+}
+
+/* HERO VISUAL */
+
+.hero-visual{
+ position:relative;
+ height:440px;
+ display:grid;
+ place-items:center;
+}
+.visual-ring{
+ position:absolute;
+ width:365px;
+ height:365px;
+ border-radius:50%;
+ border:1px solid #ed263844;
+ box-shadow:0 0 70px #ed263815,inset 0 0 70px #ed263810;
+}
+.visual-ring:before,.visual-ring:after{
+ content:"";
+ position:absolute;
+ border:1px solid #ed263822;
+ border-radius:50%;
+ inset:24px;
+}
+.visual-ring:after{inset:52px}
+.visual-logo{
+ width:260px;
+ height:260px;
+ border-radius:50%;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ background:radial-gradient(circle at 50% 35%,#42121e,#151019 55%,#090a0e);
+ border:2px solid #ed2638;
+ box-shadow:0 0 60px #ed26384a,inset 0 0 45px #ed263822;
+ position:relative;
+ z-index:2;
+}
+.visual-logo strong{
+ font-size:85px;
+ letter-spacing:-10px;
+ font-weight:900;
+ font-style:italic;
+}
+.visual-logo strong span{color:var(--red)}
+.visual-logo small{
+ color:var(--red);
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:10px;
+}
+.float-card{
+ position:absolute;
+ z-index:3;
+ background:rgba(17,20,29,.92);
+ border:1px solid var(--border);
+ padding:13px 16px;
+ border-radius:9px;
+ box-shadow:0 15px 40px #0008;
+ backdrop-filter:blur(15px);
+}
+.float-card strong{font-size:12px;display:block}
+.float-card small{font-size:9px;color:var(--muted)}
+.float-one{top:55px;right:0}
+.float-two{bottom:60px;left:0}
+
+/* SEPARADOR */
+
+.section{
+ padding:100px 0;
+ border-top:1px solid var(--border);
+}
+.section-header{
+ display:flex;
+ align-items:end;
+ justify-content:space-between;
+ gap:20px;
+ margin-bottom:35px;
+}
+.section-label{
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:800;
+ color:var(--red);
+ text-transform:uppercase;
+}
+.section-header h2{
+ font-size:clamp(30px,4vw,43px);
+ letter-spacing:-2px;
+ margin-top:12px;
+}
+.section-header p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+ max-width:340px;
+}
+
+/* PROJECTS */
+
+.projects{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.project{
+ background:linear-gradient(145deg,#151923,#0d1017);
+ border:1px solid var(--border);
+ border-radius:12px;
+ overflow:hidden;
+ transition:.35s;
+}
+.project:hover{
+ transform:translateY(-7px);
+ border-color:#ed263877;
+ box-shadow:0 18px 45px #0008;
+}
+.project-image{
+ height:210px;
+ display:grid;
+ place-items:center;
+ position:relative;
+ overflow:hidden;
+}
+.project-image:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#10131b,transparent 80%);
+}
+.movie-art{
+ background:
+ radial-gradient(circle at 50% 50%,#6c1525 0,transparent 55%),
+ linear-gradient(135deg,#1a1017,#080b12);
+}
+.vpn-art{
+ background:
+ radial-gradient(circle at 50% 50%,#07538a 0,transparent 55%),
+ linear-gradient(135deg,#071a2c,#080b12);
+}
+.order-art{
+ background:
+ radial-gradient(circle at 50% 50%,#54172f 0,transparent 55%),
+ linear-gradient(135deg,#21101e,#080b12);
+}
+.art-icon{
+ font-size:82px;
+ font-weight:900;
+ position:relative;
+ z-index:2;
+ text-shadow:0 0 35px currentColor;
+}
+.movie-art .art-icon{color:#ff3e50}
+.vpn-art .art-icon{color:#29a9ff}
+.order-art .art-icon{color:#ff6485}
+.project-number{
+ position:absolute;
+ top:17px;left:17px;
+ font-size:10px;
+ letter-spacing:2px;
+ color:#ffffff99;
+ z-index:3;
+}
+.project-content{padding:23px}
+.project-type{
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:2px;
+ font-weight:800;
+}
+.project h3{
+ font-size:23px;
+ margin:10px 0;
+ letter-spacing:-1px;
+}
+.project p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ min-height:60px;
+}
+.project-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:23px;
+ border-top:1px solid var(--border);
+ padding-top:17px;
+}
+.project-bottom a{
+ color:white;
+ font-size:10px;
+ font-weight:800;
+}
+.project-bottom a:hover{color:var(--red)}
+.arrow{color:var(--red);font-size:18px}
+
+/* SERVICES */
+
+.services{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+}
+.service{
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:25px 20px;
+ border-radius:9px;
+ transition:.25s;
+}
+.service:hover{border-color:#ed263866}
+.service-icon{
+ color:var(--red);
+ font-size:27px;
+ margin-bottom:20px;
+}
+.service h3{font-size:14px;margin-bottom:10px}
+.service p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.8;
+}
+
+/* ABOUT */
+
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+.about-card{
+ background:linear-gradient(140deg,#151923,#0d1017);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:35px;
+}
+.about-card h3{
+ font-size:24px;
+ letter-spacing:-1px;
+ margin:15px 0;
+}
+.about-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+}
+.values{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:25px;
+}
+.values span{
+ padding:9px 12px;
+ border-radius:5px;
+ background:#ed263810;
+ border:1px solid #ed263833;
+ color:#ff9ca5;
+ font-size:10px;
+ font-weight:700;
+}
+.vision{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ background:
+ radial-gradient(circle at 90% 10%,#ed263822,transparent 50%),
+ #11141d;
+}
+.vision strong{
+ color:var(--red);
+ font-size:13px;
+ margin-top:28px;
+}
+
+/* BANNER */
+
+.banner{
+ position:relative;
+ overflow:hidden;
+ padding:65px 35px;
+ border:1px solid #ed26384d;
+ border-radius:12px;
+ background:
+ radial-gradient(ellipse at 90% 50%,#60101d77,transparent 55%),
+ linear-gradient(110deg,#171019,#10131b);
+}
+.banner h2{
+ font-size:clamp(27px,4vw,42px);
+ letter-spacing:-2px;
+ max-width:600px;
+}
+.banner p{
+ color:var(--muted);
+ margin-top:15px;
+ font-size:13px;
+ line-height:1.8;
+ max-width:550px;
+}
+
+/* CONTACT */
+
+.contact-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:center;
+}
+.contact-info h2{
+ font-size:42px;
+ letter-spacing:-2px;
+ margin:14px 0;
+}
+.contact-info p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+.contact-box{
+ padding:28px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:12px;
+}
+.contact-row{
+ display:flex;
+ gap:15px;
+ align-items:center;
+ padding:15px 0;
+ border-bottom:1px solid var(--border);
+}
+.contact-row:last-child{border:0}
+.contact-icon{
+ width:40px;height:40px;
+ display:grid;place-items:center;
+ border-radius:8px;
+ color:var(--red);
+ background:#ed263818;
+ font-size:18px;
+}
+.contact-row strong{font-size:12px;display:block}
+.contact-row small{font-size:10px;color:var(--muted)}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid var(--border);
+ padding:35px 0 20px;
+ background:#06070a;
+}
+.footer-top{
+ display:flex;
+ justify-content:space-between;
+ gap:25px;
+ flex-wrap:wrap;
+ padding-bottom:30px;
+}
+.footer-description{
+ max-width:300px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+ margin-top:14px;
+}
+.footer-links h4{
+ font-size:12px;
+ margin-bottom:16px;
+}
+.footer-links a{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:12px;
+}
+.footer-links a:hover{color:var(--red)}
+.footer-bottom{
+ border-top:1px solid var(--border);
+ padding-top:20px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ color:#777e8b;
+ font-size:10px;
+}
+
+/* ANIMACIONES */
+
+.reveal{
+ opacity:0;
+ transform:translateY(25px);
+ transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr 1fr}
+ .projects{grid-template-columns:repeat(2,1fr)}
+ .services{grid-template-columns:repeat(2,1fr)}
+ .nav-links{gap:17px}
+}
+
+@media(max-width:680px){
+ .menu-btn{display:block}
+ .nav-links{
+ display:none;
+ position:absolute;
+ top:78px;
+ left:0;
+ right:0;
+ background:#0d1017;
+ border-bottom:1px solid var(--border);
+ padding:25px 5%;
+ flex-direction:column;
+ align-items:stretch;
+ gap:22px;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:14px}
+ .hero{
+ grid-template-columns:1fr;
+ text-align:center;
+ padding:65px 0 35px;
+ }
+ .hero h1{letter-spacing:-4px}
+ .hero p{margin-left:auto;margin-right:auto}
+ .hero-actions{justify-content:center}
+ .hero-meta{justify-content:center}
+ .hero-visual{height:350px}
+ .visual-ring{width:280px;height:280px}
+ .visual-logo{width:205px;height:205px}
+ .visual-logo strong{font-size:65px}
+ .float-one{right:0;top:20px}
+ .float-two{left:0;bottom:15px}
+ .section{padding:70px 0}
+ .section-header{display:block}
+ .section-header p{margin-top:12px}
+ .projects{grid-template-columns:1fr}
+ .services{grid-template-columns:1fr 1fr}
+ .about-grid{grid-template-columns:1fr}
+ .about-card{padding:25px}
+ .contact-layout{grid-template-columns:1fr}
+ .contact-info h2{font-size:34px}
+ .footer-top{display:grid;grid-template-columns:1fr 1fr}
+ .footer-top>div:first-child{grid-column:1/-1}
+ .banner{padding:40px 23px}
+}
+
+@media(max-width:380px){
+ .services{grid-template-columns:1fr}
+ .hero-meta{gap:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+
+<!-- HEADER -->
+
+<header>
+<div class="container nav">
+
+<a href="#inicio" class="brand">
+ <div class="brand-symbol">L!</div>
+ <div>
+  <div class="brand-name">L!N <span>STUDIO</span></div>
+  <span class="brand-sub">DIGITAL DEVELOPMENT</span>
+ </div>
+</a>
+
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
+
+<nav class="nav-links" id="navLinks">
+ <a href="#inicio" onclick="closeMenu()">Inicio</a>
+ <a href="#proyectos" onclick="closeMenu()">Proyectos</a>
+ <a href="#servicios" onclick="closeMenu()">Servicios</a>
+ <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
+ <a href="#contacto" class="nav-contact" onclick="closeMenu()">Contacto ↗</a>
+</nav>
+
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="container hero" id="inicio">
+
+<div class="hero-content reveal">
+
+<div class="eyebrow">
+ <span class="dot"></span>
+ ESTUDIO DIGITAL INDEPENDIENTE
+</div>
+
+<h1>L!N<br><span>STUDIO.</span></h1>
+
+<h2>
+Tecnología, entretenimiento e innovación para un mundo digital.
+</h2>
+
+<p>
+Creamos y desarrollamos proyectos digitales que transforman ideas en experiencias. Descubre nuestro universo de aplicaciones, plataformas y soluciones.
+</p>
+
+<div class="hero-actions">
+ <a href="#proyectos" class="btn btn-primary">EXPLORAR PROYECTOS ↗</a>
+ <a href="#nosotros" class="btn btn-secondary">CONOCER EL ESTUDIO</a>
+</div>
+
+<div class="hero-meta">
+ <div class="meta-item">
+  <strong>01</strong>
+  <span>Innovación</span>
+ </div>
+ <div class="meta-item">
+  <strong>02</strong>
+  <span>Tecnología</span>
+ </div>
+ <div class="meta-item">
+  <strong>03</strong>
+  <span>Creatividad</span>
+ </div>
+</div>
+
+</div>
+
+<div class="hero-visual reveal">
+
+<div class="visual-ring"></div>
+
+<div class="visual-logo">
+ <strong>L<span>!</span>N</strong>
+ <small>STUDIO</small>
+</div>
+
+<div class="float-card float-one">
+ <strong>✦ DIGITAL INNOVATION</strong>
+ <small>Ideas que se convierten en proyectos.</small>
+</div>
+
+<div class="float-card float-two">
+ <strong>◉ L!N ECOSYSTEM</strong>
+ <small>Un universo de experiencias digitales.</small>
+</div>
+
+</div>
+</div>
+
+<!-- PROYECTOS -->
+
+<section class="section" id="proyectos">
+<div class="container">
+
+<div class="section-header reveal">
+ <div>
+  <div class="section-label">01 — NUESTRO UNIVERSO</div>
+  <h2>Proyectos <span class="red">destacados.</span></h2>
+ </div>
+ <p>
+  Conoce las plataformas y herramientas que forman parte del ecosistema L!N.
+ </p>
+</div>
+
+<div class="projects">
+
+<article class="project reveal">
+ <div class="project-image movie-art">
+  <span class="project-number">PROJECT / 001</span>
+  <div class="art-icon">▶</div>
+ </div>
+ <div class="project-content">
+  <div class="project-type">ENTRETENIMIENTO DIGITAL</div>
+  <h3>L!N <span class="red">MOVIES</span></h3>
+  <p>
+   Una plataforma dedicada al entretenimiento, con películas y series en una experiencia digital.
+  </p>
+  <div class="project-bottom">
+   <a href="https://TU-ENLACE-DE-MOVIES" target="_blank">EXPLORAR PROYECTO ↗</a>
+   <span class="arrow">↗</span>
+  </div>
+ </div>
+</article>
+
+<article class="project reveal">
+ <div class="project-image vpn-art">
+  <span class="project-number">PROJECT / 002</span>
+  <div class="art-icon">◇</div>
+ </div>
+ <div class="project-content">
+  <div class="project-type">CONECTIVIDAD DIGITAL</div>
+  <h3>L!N <span style="color:#32a9ff">VPN</span></h3>
+  <p>
+   Un proyecto enfocado en conectividad, herramientas de red y experiencias de navegación.
+  </p>
+  <div class="project-bottom">
+   <a href="https://TU-ENLACE-DE-VPN" target="_blank">EXPLORAR PROYECTO ↗</a>
+   <span class="arrow">↗</span>
+  </div>
+ </div>
+</article>
+
+<article class="project reveal">
+ <div class="project-image order-art">
+  <span class="project-number">PROJECT / 003</span>
+  <div class="art-icon">＋</div>
+ </div>
+ <div class="project-content">
+  <div class="project-type">SOLICITUDES DIGITALES</div>
+  <h3>L!N <span style="color:#ff6485">PEDIDOS</span></h3>
+  <p>
+   Un sistema para enviar solicitudes de películas, series y nuevos contenidos.
+  </p>
+  <div class="project-bottom">
+   <a href="https://lincarter208-beep.github.io/-lin-pedidos/pedidos-index.html" target="_blank">ABRIR PLATAFORMA ↗</a>
+   <span class="arrow">↗</span>
+  </div>
+ </div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="section" id="servicios">
+<div class="container">
+
+<div class="section-header reveal">
+ <div>
+  <div class="section-label">02 — LO QUE HACEMOS</div>
+  <h2>Nuestras <span class="red">áreas.</span></h2>
+ </div>
+ <p>
+  Diferentes áreas de desarrollo que impulsan nuestras ideas y proyectos.
+ </p>
+</div>
+
+<div class="services">
+
+<div class="service reveal">
+ <div class="service-icon">⌘</div>
+ <h3>Desarrollo digital</h3>
+ <p>Creación de aplicaciones, páginas web y plataformas.</p>
+</div>
+
+<div class="service reveal">
+ <div class="service-icon">▶</div>
+ <h3>Entretenimiento</h3>
+ <p>Experiencias y plataformas digitales de contenido.</p>
+</div>
+
+<div class="service reveal">
+ <div class="service-icon">◇</div>
+ <h3>Conectividad</h3>
+ <p>Proyectos y herramientas relacionados con redes.</p>
+</div>
+
+<div class="service reveal">
+ <div class="service-icon">✦</div>
+ <h3>Innovación</h3>
+ <p>Nuevas ideas, experimentación y soluciones digitales.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- NOSOTROS -->
+
+<section class="section" id="nosotros">
+<div class="container">
+
+<div class="section-header reveal">
+ <div>
+  <div class="section-label">03 — NUESTRA IDENTIDAD</div>
+  <h2>Detrás de <span class="red">L!N STUDIO.</span></h2>
+ </div>
+</div>
+
+<div class="about-grid">
+
+<div class="about-card reveal">
+ <div class="section-label">QUIÉNES SOMOS</div>
+ <h3>Ideas que toman <span class="red">forma.</span></h3>
+ <p>
+  L!N STUDIO es un espacio dedicado a la creación y desarrollo de proyectos digitales. Nuestro objetivo es construir experiencias que combinen tecnología, creatividad y entretenimiento.
+ </p>
+ <div class="values">
+  <span>CREATIVIDAD</span>
+  <span>INNOVACIÓN</span>
+  <span>TECNOLOGÍA</span>
+  <span>COMPROMISO</span>
+ </div>
+</div>
+
+<div class="about-card vision reveal">
+ <div class="section-label">NUESTRA VISIÓN</div>
+ <h3>Construir el futuro <span class="red">digital.</span></h3>
+ <p>
+  Queremos crecer, desarrollar nuevas herramientas y crear proyectos que conecten a las personas con experiencias digitales cada vez mejores.
+ </p>
+ <strong>JUNTOS, HACEMOS LA DIFERENCIA.</strong>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- BANNER -->
+
+<section class="section">
+<div class="container">
+<div class="banner reveal">
+
+<div class="section-label">L!N STUDIO / FUTURE</div>
+
+<h2>
+Las ideas no tienen límites.<br>
+<span class="red">Nosotros tampoco.</span>
+</h2>
+
+<p>
+Seguimos construyendo, aprendiendo y desarrollando nuevos proyectos para ampliar nuestro universo digital.
+</p>
+
+<a href="#contacto" class="btn btn-primary">CONECTAR CON NOSOTROS ↗</a>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACTO -->
+
+<section class="section" id="contacto">
+<div class="container contact-layout">
+
+<div class="contact-info reveal">
+ <div class="section-label">04 — CONTACTO</div>
+ <h2>Hablemos de <span class="red">ideas.</span></h2>
+ <p>
+  ¿Tienes una consulta, una propuesta o quieres conocer más sobre nuestros proyectos? Estamos abiertos a nuevas ideas y oportunidades.
+ </p>
+ <a href="mailto:TU-CORREO@EJEMPLO.COM" class="btn btn-primary">ENVIAR UN MENSAJE ↗</a>
+</div>
+
+<div class="contact-box reveal">
+
+<div class="contact-row">
+ <div class="contact-icon">✉</div>
+ <div>
+  <strong>Correo electrónico</strong>
+  <small>Agrega aquí tu correo oficial.</small>
+ </div>
+</div>
+
+<div class="contact-row">
+ <div class="contact-icon">▶</div>
+ <div>
+  <strong>Redes sociales</strong>
+  <small>Próximamente nuestros canales oficiales.</small>
+ </div>
+</div>
+
+<div class="contact-row">
+ <div class="contact-icon">✦</div>
+ <div>
+  <strong>Soporte L!N</strong>
+  <small>Consultas y asistencia de proyectos.</small>
+ </div>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+<div class="footer-top">
+
+<div>
+ <a href="#inicio" class="brand">
+  <div class="brand-symbol">L!</div>
+  <div>
+   <div class="brand-name">L!N <span>STUDIO</span></div>
+   <span class="brand-sub">DIGITAL DEVELOPMENT</span>
+  </div>
+ </a>
+ <p class="footer-description">
+  Tecnología, entretenimiento e innovación. Construyendo experiencias digitales.
+ </p>
+</div>
+
+<div class="footer-links">
+ <h4>EXPLORAR</h4>
+ <a href="#inicio">Inicio</a>
+ <a href="#proyectos">Proyectos</a>
+ <a href="#servicios">Servicios</a>
+</div>
+
+<div class="footer-links">
+ <h4>ESTUDIO</h4>
+ <a href="#nosotros">Sobre nosotros</a>
+ <a href="#contacto">Contacto</a>
+</div>
+
+<div class="footer-links">
+ <h4>PROYECTOS</h4>
+ <a href="#proyectos">L!N MOVIES</a>
+ <a href="#proyectos">L!N VPN</a>
+ <a href="https://lincarter208-beep.github.io/-lin-pedidos/pedidos-index.html">L!N PEDIDOS</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+ <span>© 2026 L!N STUDIO. Todos los derechos reservados.</span>
+ <span>DISEÑADO CON ♥ POR <b class="red">L!N STUDIO</b></span>
+</div>
+
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("open");
+}
+
+function closeMenu(){
+ document.getElementById("navLinks").classList.remove("open");
+}
+
+// Animaciones al aparecer en pantalla
+
+const observer = new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+ observer.observe(element);
+});
+</script>
+
+</body>
+</html>
